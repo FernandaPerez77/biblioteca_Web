@@ -1,16 +1,18 @@
-# React + Vite
+# Biblioteca Universitaria - Equipo A2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend web para el sistema de biblioteca de la UTR (Proyecto Final III). Está hecho en React con Vite y sirve para consultar libros, pedir préstamos y llevar el control del inventario.
 
-Currently, two official plugins are available:
+## ¿Qué hace la aplicación?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Login y Registro:** Manejo de sesiones con JWT. Dependiendo de si entras como `USER` o `ADMIN`, te muestra distintas opciones y protege las rutas.
+* **Catálogo:** Permite buscar libros por título, autor o ISBN, filtrar por categoría y pedir prestado un ejemplar si hay copias disponibles.
+* **Préstamos:** Muestra los préstamos que están activos. Si entras como administrador, aparece el botón para marcar un libro como devuelto (`PATCH /api/loans/books/{id}/return`).
+* **Administración:** Sección exclusiva para el `ADMIN` donde se pueden registrar libros nuevos o editar los que ya existen.
+* **Perfil:** Muestra los datos básicos de la cuenta, el rol actual y el botón para cerrar sesión.
 
-## React Compiler
+## Tecnologías que usamos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React + Vite
+* React Router DOM
+* JavaScript (ES6+)
+* CSS en línea dentro de los componentes (sin librerías externas de estilos)
