@@ -110,30 +110,6 @@ export default function Admin() {
     }
   };
 
-  const handleDeleteBook = async (book) => {
-    if (!window.confirm(`¿Eliminar "${book.titulo}" del catálogo?`)) return;
-    setFeedback({ type: '', text: '' });
-
-    try {
-      await api.delete(`/api/books/${book.id}`);
-      setFeedback({
-        type: 'success',
-        text: `Libro "${book.titulo}" eliminado del catálogo.`,
-      });
-      if (editingBook?.id === book.id) handleCancelEdit();
-      loadBooks();
-    } catch (err) {
-      if (err.status === 401) {
-        logout();
-        return;
-      }
-      setFeedback({
-        type: 'error',
-        text: err.message || 'No se pudo eliminar el libro.',
-      });
-    }
-  };
-
   const existingCategories = Array.from(
     new Set([
       'Diseño',
@@ -276,7 +252,7 @@ export default function Admin() {
             </form>
           </section>
 
-          {/* Derecha: Catálogo registrado (sin imágenes) */}
+          {/* Derecha: Catálogo registrado */}
           <section style={styles.card}>
             <h2 style={styles.cardTitle}>
               Catálogo registrado{' '}
@@ -314,13 +290,6 @@ export default function Admin() {
                       style={styles.editBtn}
                     >
                       Editar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteBook(book)}
-                      style={styles.deleteBtn}
-                    >
-                      Eliminar
                     </button>
                   </div>
                 </div>
@@ -385,13 +354,12 @@ const styles = {
   cardTitle: {
     fontSize: '17px',
     fontWeight: '800',
-    margin: '0 0 4px 0',
+    margin: '0 0 14px 0',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
     color: '#111827',
   },
-
   countPill: {
     fontSize: '12px',
     fontWeight: '700',
@@ -506,16 +474,6 @@ const styles = {
     border: '1px solid #E5E7EB',
     backgroundColor: '#FFFFFF',
     color: '#374151',
-    fontSize: '12px',
-    fontWeight: '600',
-    cursor: 'pointer',
-  },
-  deleteBtn: {
-    padding: '8px 16px',
-    borderRadius: '999px',
-    border: '1px solid #FECACA',
-    backgroundColor: '#FEF2F2',
-    color: '#B91C1C',
     fontSize: '12px',
     fontWeight: '600',
     cursor: 'pointer',

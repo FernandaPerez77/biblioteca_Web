@@ -57,3 +57,23 @@ api.interceptors.response.use(
     return Promise.reject(new Error(mensaje));
   }
 );
+
+// --- Servicios de Usuarios (Solo ADMIN) ---
+
+export const getUsers = (filters = {}) => {
+  const params = {};
+  if (filters.search) params.search = filters.search;
+  if (filters.rol) params.rol = filters.rol;
+  if (filters.activo !== '' && filters.activo !== undefined) {
+    params.activo = filters.activo;
+  }
+  return api.get('/api/users', { params });
+};
+
+export const updateUserRole = (id, rol) => {
+  return api.patch(`/api/users/${id}/role`, { rol });
+};
+
+export const updateUserStatus = (id, activo) => {
+  return api.patch(`/api/users/${id}/status`, { activo });
+};

@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import Catalogo from './pages/Catalogo';
 import MisPrestamos from './pages/MisPrestamos';
 import Admin from './pages/Admin';
+import Usuarios from './pages/Usuarios';
 import Perfil from './pages/Perfil';
 
 export default function App() {
@@ -26,14 +27,14 @@ export default function App() {
             }
           />
 
-<Route
-  path="/mis-prestamos"
-  element={
-    <ProtectedRoute>
-      <MisPrestamos />
-    </ProtectedRoute>
-  }
-/>
+          <Route
+            path="/mis-prestamos"
+            element={
+              <ProtectedRoute>
+                <MisPrestamos />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/admin"
@@ -45,13 +46,22 @@ export default function App() {
           />
 
           <Route
-  path="/perfil"
-  element={
-    <ProtectedRoute>
-      <Perfil />
-    </ProtectedRoute>
-  }
-/>
+            path="/usuarios"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <Usuarios />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/perfil"
+            element={
+              <ProtectedRoute>
+                <Perfil />
+              </ProtectedRoute>
+            }
+          />
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

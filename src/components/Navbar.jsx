@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ROLES } from '../utils/constants'
+import { ROLES } from '../utils/constants';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -17,12 +17,11 @@ export default function Navbar() {
     navigate('/login');
   };
 
-
   return (
     <header style={styles.header}>
       <div style={styles.inner}>
-        {/* Marca izquierda */}
-        <Link to="/catalogo" style={styles.brand}>
+        {/* Marca izquierda (si es Admin redirige a Préstamos, si es User a Catálogo) */}
+        <Link to={isAdmin ? '/mis-prestamos' : '/catalogo'} style={styles.brand}>
           <div style={styles.brandBadge}>BU</div>
           <div>
             <div style={styles.brandTitle}>Biblioteca</div>
@@ -30,17 +29,19 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Navegación central: Catálogo, Préstamos, Administración */}
+        {/* Navegación central */}
         <nav style={styles.navLinks}>
-          <NavLink
-            to="/catalogo"
-            style={({ isActive }) => ({
-              ...styles.navItem,
-              ...(isActive ? styles.navItemActive : {}),
-            })}
-          >
-            Catálogo
-          </NavLink>
+          {!isAdmin && (
+            <NavLink
+              to="/catalogo"
+              style={({ isActive }) => ({
+                ...styles.navItem,
+                ...(isActive ? styles.navItemActive : {}),
+              })}
+            >
+              Catálogo
+            </NavLink>
+          )}
 
           <NavLink
             to="/mis-prestamos"
@@ -53,15 +54,27 @@ export default function Navbar() {
           </NavLink>
 
           {isAdmin && (
-            <NavLink
-              to="/admin"
-              style={({ isActive }) => ({
-                ...styles.navItem,
-                ...(isActive ? styles.navItemActive : {}),
-              })}
-            >
-              Administración
-            </NavLink>
+            <>
+              <NavLink
+                to="/admin"
+                style={({ isActive }) => ({
+                  ...styles.navItem,
+                  ...(isActive ? styles.navItemActive : {}),
+                })}
+              >
+                Administración
+              </NavLink>
+
+              <NavLink
+                to="/usuarios"
+                style={({ isActive }) => ({
+                  ...styles.navItem,
+                  ...(isActive ? styles.navItemActive : {}),
+                })}
+              >
+                Usuarios
+              </NavLink>
+            </>
           )}
         </nav>
 
